@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+<defs><linearGradient id="ink" x2=".4" y2="1"><stop stop-color="#194942"/><stop offset="1" stop-color="#061c23"/></linearGradient><linearGradient id="shell" x2=".35" y2="1"><stop stop-color="#c4ffdb"/><stop offset="1" stop-color="#60ecc1"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#ink)"/>
+<rect x="2" y="2" width="252" height="252" rx="56" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+<g transform="rotate(-23 128 128)">
+<g stroke="#6bd7b3" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M115 123L100 84 69 74M127 122L132 81 112 62M144 125L153 86 167 76"/>
+<path d="M117 137L96 169 58 181M130 138L137 178 118 199M146 136L164 169 198 171" stroke="#a6fbd7"/>
+<path d="M181 109L177 81 195 64M195 110L214 93 236 98" stroke="#b5fddb" stroke-width="7"/>
+</g>
+<g fill="url(#shell)" stroke="#10312e" stroke-width="4">
+<path d="M93 128C90 93 38 88 21 128C38 168 90 163 93 128Z"/>
+<circle cx="97" cy="128" r="10"/><ellipse cx="129" cy="128" rx="25" ry="19"/>
+<path d="M155 125C155 86 207 88 212 122Q218 147 188 151C169 154 155 143 155 125Z"/>
+</g>
+<circle cx="195" cy="122" r="6.8" fill="#0c312f"/><circle cx="197" cy="120" r="2" fill="white"/>
+<circle cx="236" cy="98" r="6" fill="#98ffda"/><circle cx="195" cy="64" r="7" fill="#aaffbd"/>
+<circle cx="195" cy="64" r="15" fill="none" stroke="#96ffbb" stroke-width="3" opacity=".65"/>
+<circle cx="195" cy="64" r="23" fill="none" stroke="#96ffbb" stroke-width="2" opacity=".32"/>
+</g></svg>
