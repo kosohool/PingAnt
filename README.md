@@ -2,11 +2,18 @@
 
 # PingAnt ｜ macOS 上的 Claude Desktop 网络监控工具
 
-**你离开电脑后，如果连不上 claude.ai，PingAnt 可以提醒你，也可以帮你退出 Claude Desktop。**
+**VPN 断了，Claude 还在跑？**
+
+你离开电脑时，Claude 正在跑任务。VPN 突然断开，Mac 却还能上网。如果 Claude 改用本地网络继续发送请求，服务端就可能看到你本地网络的公网 IP。
+
+**PingAnt 可以在检测到异常时提醒你，或按你的设置退出 Claude Desktop。**
 
 [English](README.en.md) · [离线演示](#先试一下) · [安装](#安装) · [常见问题](#常见问题)
 
-担心网络变化会让 Claude 账号被封？PingAnt 无法判断封号原因，也不能保证防封。打开「Claude 保护记录」，你可以查看何时检测到异常、是否确认退出，以及连接何时恢复。
+- **连不上 claude.ai**　默认连续两次连接失败后触发提醒。
+- **VPN 断了，网络还通**　默认检查可能发现不了。如果你用 Shadowrocket 接管默认 IPv4 路由，可以额外开启路由检查。检测到这条路由消失时，PingAnt 就会触发提醒。
+
+两种情况下，只有开启「网络异常时退出 Claude」才会尝试退出。检测和退出都需要时间，PingAnt 无法直接切断流量，也不能保证防止 IP 泄漏或账号被封。
 
 <p>
 <img src="assets/Connected.png" width="45%" alt="连接正常，Claude Desktop 正在运行，已开启自动退出">

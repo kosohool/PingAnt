@@ -2,7 +2,16 @@
 
 [简体中文](README.md)
 
-Stepped away while Claude was working? PingAnt checks whether your Mac can reach claude.ai. After two consecutive connection failures, it alerts you and can optionally quit Claude Desktop. Check the menu bar history when you return.
+**Your VPN dropped. Claude didn't stop.**
+
+You step away while Claude is working. Your VPN disconnects, but your Mac stays online. If Claude keeps sending requests over your regular connection, the service may see your network’s public IP address.
+
+**PingAnt can alert you or try to quit Claude Desktop when it detects a problem.**
+
+- **Mac can’t reach claude.ai?** PingAnt alerts you after two consecutive connection failures.
+- **VPN down but still online?** The default check can miss this. If Shadowrocket handles your default IPv4 route, enable the optional route check to get an alert when PingAnt detects that route is missing.
+
+Auto-quit is opt-in for both cases. Detection and shutdown take time. PingAnt cannot block traffic, guarantee IP privacy or prevent account suspensions.
 
 <img src="assets/Connected.png" width="45%" alt="Connected with automatic quit enabled"> <img src="assets/Offline.png" width="45%" alt="Simulated outage after Claude Desktop closed">
 
