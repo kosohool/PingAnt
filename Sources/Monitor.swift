@@ -117,7 +117,7 @@ final class NoRedirect: NSObject, URLSessionTaskDelegate {
         work = nil
         running = false
         policy = Policy()
-        detail = "监控已停止"
+        detail = "保护已停止"
         defaults.set(false,forKey:"monitoring")
     }
     func start() {
@@ -140,11 +140,11 @@ final class NoRedirect: NSObject, URLSessionTaskDelegate {
                 }
                 self.lastTick = now
                 self.alive = !self.targets().isEmpty
-                if self.armed && self.conflict { self.disarm(); self.append("检测到旧监控，转为仅提醒") }
+                if self.armed && self.conflict { self.disarm(); self.append("检测到其他监控启动项，已切换为仅提醒") }
                 let route = self.tunnel ? await Task.detached { Probe.route() }.value : .success
                 guard token == self.generation else { return }
                 if route != .success {
-                    self.apply(route,route == .missingTunnel ? "未发现所需隧道" : "无法读取路由")
+                    self.apply(route,route == .missingTunnel ? "未检测到 Shadowrocket 默认路由" : "无法读取路由")
                     due = .distantPast
                 } else if Date() >= due {
                     let response = await Probe.https()
@@ -169,7 +169,7 @@ final class NoRedirect: NSObject, URLSessionTaskDelegate {
             append(reason)
             notify(reason)
         case .recovered:
-            append("连接恢复，未自动重启应用")
+            append("连接已恢复，未自动打开 Claude")
             notify("连接已稳定 30 秒")
         default: break
         }
@@ -198,7 +198,7 @@ final class NoRedirect: NSObject, URLSessionTaskDelegate {
             guard matches else { append(app.isTerminated ? "已确认退出" : "目标已变化，停止操作");return }
             switch ExitPlan.step(n,enabled:armed,matching:matches,unhealthy:policy.actionable) {
             case .quit: append(app.terminate() ? "已请求退出" : "退出请求被拒绝")
-            case .force: append(app.forceTerminate() ? "已请求强退" : "强退请求被拒绝")
+            case .force: append(app.forceTerminate() ? "已请求强制退出" : "强制退出请求被拒绝")
             case .verify: append("仍在运行，5 秒后重试")
             case .done: append("退出未确认，请手动检查");notify("退出未确认，请手动检查");return
             }

@@ -66,8 +66,8 @@ struct Panel: View {
                     m.tunnel=value
                     UserDefaults.standard.set(value,forKey:"tunnel")
                 })).disabled(m.running)
-                Text("停止保护后可修改。启用后，IPv4 默认路由离开指定隧道将触发异常。").font(.caption).foregroundStyle(.secondary)
-                Text("每次启动仅提醒。自动退出需手动开启。恢复后不会重启应用。").font(.caption)
+                Text("停止保护后可修改。仅当 Shadowrocket 接管默认 IPv4 路由时开启，否则可能误报。").font(.caption).foregroundStyle(.secondary)
+                Text("每次启动默认只提醒。连接恢复后不会自动打开 Claude。").font(.caption)
                 Button("返回"){settings=false}
             } else if logs {
                 HStack { Text("最近 50 条记录").bold(); Spacer(); Button("返回"){logs=false} }
@@ -101,19 +101,19 @@ struct Panel: View {
                         if v {confirm=true} else {m.disarm()}
                     })).labelsHidden() }.disabled(!m.armed && (!m.policy.ready || !m.installed || m.conflict))
                     if m.conflict {
-                        Text("检测到 ClaudeGuard 启动项，仅允许提醒。").font(.caption).foregroundStyle(.orange)
+                        Text("检测到其他监控启动项，已停用自动退出。").font(.caption).foregroundStyle(.orange)
                     }
                 }.padding(12).background(.background.opacity(0.6),in:RoundedRectangle(cornerRadius:12))
                 Button {logs=true} label:{
                     HStack{Text("Claude 保护记录"); Spacer();Text("累计异常 "+String(m.count)+" 次  ›").foregroundStyle(.secondary)}
                 }.buttonStyle(.plain)
                 if !m.running {
-                    Text("启动后向 claude.ai 发送无账号的 HTTPS 探测。仅检测连接，不会阻断流量。").font(.caption).foregroundStyle(.secondary)
+                    Text("开启后会检查能否连接 claude.ai。请求不带登录信息，不会阻断流量。").font(.caption).foregroundStyle(.secondary)
                 }
                 Button {
                     if m.running {m.stop();m.append("已停止保护")}
                     else {
-                        m.start(); m.append("已开启监控，仅提醒")
+                        m.start(); m.append("已开启保护，仅提醒")
                         UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound]) { ok,_ in
                             if !ok { Task { @MainActor in m.message="系统通知未授权，请查看菜单栏记录" } }
                         }
@@ -126,6 +126,6 @@ struct Panel: View {
         .alert("允许退出 Claude Desktop？",isPresented:$confirm){
             Button("取消",role:.cancel){}
             Button("允许强制退出",role:.destructive){m.arm()}
-        } message:{Text("触发异常后尝试退出，2 秒后可能强退，未保存内容可能丢失。探测地址始终为 claude.ai。")}
+        } message:{Text("检测到异常后，PingAnt 会请求 Claude 退出。2 秒后仍未关闭，将尝试强制退出。未保存的内容可能丢失。")}
     }
 }
