@@ -8,6 +8,8 @@
 
 **PingAnt 可以在检测到异常时提醒你，或按你的设置退出 Claude Desktop。**
 
+**[下载 Mac 测试版（ZIP）](https://github.com/kosohool/PingAnt/releases/download/v0.2.0-alpha.2/PingAnt-0.2.0-alpha.2-universal.zip)** · macOS 13+ · Apple 芯片与 Intel · 未经 Apple 公证
+
 [English](README.en.md) · [离线演示](#先试一下) · [安装](#安装) · [常见问题](#常见问题)
 
 - **连不上 claude.ai**　默认连续两次连接失败后触发提醒。
@@ -30,7 +32,11 @@
 
 ## 安装
 
-当前为 **Alpha 测试版**，需要 macOS 13 或更高版本，已在 Apple 芯片 Mac 上编译。界面为中文，尚未经过 Apple 公证。
+1. [下载 PingAnt 测试版](https://github.com/kosohool/PingAnt/releases/download/v0.2.0-alpha.2/PingAnt-0.2.0-alpha.2-universal.zip)，双击 ZIP 解压。
+2. 把 PingAnt.app 拖进「应用程序」，双击打开。菜单栏会出现蚂蚁图标。
+3. 此版本只有本地签名，未经 Apple 公证，macOS 可能阻止打开。如有疑虑，请从源码构建。
+
+## 从源码构建（可选）
 
 安装 Xcode 命令行工具后，在终端运行以下命令。也可以从 GitHub 下载源码，解压后在项目目录执行最后两行。
 

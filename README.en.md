@@ -1,6 +1,6 @@
 # PingAnt for Claude Desktop on macOS
 
-[简体中文](README.md)
+**[Download for Mac (ZIP)](https://github.com/kosohool/PingAnt/releases/download/v0.2.0-alpha.2/PingAnt-0.2.0-alpha.2-universal.zip)** · macOS 13+ · Apple silicon and Intel · [简体中文](README.md)
 
 **Your VPN dropped. Claude didn't stop.**
 
@@ -21,6 +21,10 @@ Auto-quit is opt-in for both cases. Detection and shutdown take time. PingAnt ca
 
 Open [the demo file](PingAnt-Demo.html), download it, then open it in a browser. Click **开启保护** (start), enable **网络异常时退出 Claude** (auto-quit), then click **模拟断网** (simulate an outage). The demo runs offline and never closes real apps.
 
+## Install
+
+Unzip the download, drag PingAnt.app into Applications and open it from there. Look for the ant in the menu bar. This alpha has a local signature only. macOS may block it because it is not notarized.
+
 ## Build from source
 
 Alpha release for macOS 13 or newer. Built on Apple Silicon. The interface is in Chinese. Install Xcode Command Line Tools and run these commands in the source folder.
@@ -29,6 +33,8 @@ Alpha release for macOS 13 or newer. Built on Apple Silicon. The interface is in
 bash build.sh
 open .build/PingAnt.app
 ```
+
+## First run
 
 Click the ant in the menu bar and select **开启保护** to start. Allow notifications. After the first successful check, switch on **网络异常时退出 Claude** if you want automatic quit. Save your work first. PingAnt may force quit Claude two seconds after asking it to close. You must opt in again each time PingAnt starts.
 
